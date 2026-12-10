@@ -1,0 +1,26 @@
+﻿@page "/camera"
+@rendermode InteractiveServer
+@inject IJSRuntime JS
+@inject IWebHostEnvironment Env
+@implements IAsyncDisposable
+
+<h3>Take a Picture</h3>
+
+<div>
+    <video id="videoFeed" width="640" height="480" autoplay playsinline style="border: 1px solid #ccc;"></video>
+    <canvas id="captureCanvas" style="display:none;"></canvas>
+</div>
+
+<div class="mt-2">
+    <button class="btn btn-primary" @onclick="StartCamera" disabled="@isCameraRunning">Start Camera</button>
+    <button class="btn btn-success" @onclick="TakePicture" disabled="@(!isCameraRunning)">Take Picture</button>
+    <button class="btn btn-secondary" @onclick="StopCamera" disabled="@(!isCameraRunning)">Stop</button>
+</div>
+
+@if (!string.IsNullOrEmpty(savedImagePath))
+{
+    <div class="mt-3">
+        <h5>Saved Photo</h5>
+        <img src="@savedImagePath" alt="Captured photo" style="max-width: 320px;" />
+    </div>
+}
