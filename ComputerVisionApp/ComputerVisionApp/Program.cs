@@ -1,5 +1,6 @@
 using ComputerVisionApp.Components;
 using ComputerVisionApp.Services;
+using OllamaSharp;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,6 +12,11 @@ builder.Host.UseSerilog((context, configuration) =>
                 configuration.ReadFrom.Configuration(context.Configuration));
 
 builder.Services.AddScoped<IImageAnalysis, AzureImageAnalysis>();
+builder.Services.AddChatClient(new OllamaApiClient(
+    new Uri("http://localhost:11434/"),
+    "qwen2.5vl"));
+
+builder.Services.AddScoped<IAiChatService, OllamaChatService>();
 
 var app = builder.Build();
 

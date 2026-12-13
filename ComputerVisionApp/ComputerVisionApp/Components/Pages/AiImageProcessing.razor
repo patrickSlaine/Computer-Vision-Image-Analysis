@@ -1,0 +1,20 @@
+﻿@page "/processimage"
+@rendermode InteractiveServer
+@inject IJSRuntime JS
+@inject IWebHostEnvironment Env
+
+<h3>Image Processing</h3>
+
+
+<button class="btn btn-primary" @onclick="UploadImageToProcessingWithAi">Start Processing Image</button>
+
+@if (isProcessingComplete)
+{
+	<div>@response.Text</div>
+}
+@code {
+	public ValueTask DisposeAsync()
+	{
+		throw new NotImplementedException();
+	}
+}
