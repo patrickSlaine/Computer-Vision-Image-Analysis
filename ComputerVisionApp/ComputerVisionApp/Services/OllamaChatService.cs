@@ -11,18 +11,19 @@ namespace ComputerVisionApp.Services
             _chatClient = chatClient;
         }
 
-        public Task<ChatResponse> GetResponseAsync(string prompt, CancellationToken cancellationToken = default)
+        public async Task<ChatResponse> GetResponseAsync(string prompt, CancellationToken cancellationToken = default)
         {
             List<AIContent> contents = new List<AIContent>();
             contents.Add(new TextContent(prompt));
 
             var message = new ChatMessage(ChatRole.User, contents);
 
-            var chatResponse = _chatClient.GetResponseAsync(message, cancellationToken: cancellationToken);
+
+            var chatResponse = await _chatClient.GetResponseAsync(message);
             return chatResponse;
         }
 
-        public Task<ChatResponse> GetResponseAsync(string prompt, byte[] imageData, string imageMimeType, CancellationToken cancellationToken = default)
+        public async Task<ChatResponse> GetResponseAsync(string prompt, byte[] imageData, string imageMimeType, CancellationToken cancellationToken = default)
         {
             List<AIContent> contents = new List<AIContent>();
             contents.Add(new TextContent(prompt));
@@ -34,7 +35,7 @@ namespace ComputerVisionApp.Services
 
             var message = new ChatMessage(ChatRole.User, contents);
 
-            var chatResponse = _chatClient.GetResponseAsync(message, cancellationToken: cancellationToken);
+            var chatResponse = await _chatClient.GetResponseAsync(message);
             return chatResponse;
         }
     }
